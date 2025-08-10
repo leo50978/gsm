@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GSM Scorpion - L'excellence au service de votre mobilité. Réparation, entretien et services premium pour vos appareils mobiles.">
+    
+    <title>GSM Scorpion - Excellence en réparation mobile</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#D4AF37',
+                        accent: '#333333',
+                        light: '#F8F8F8',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        /* Custom CSS for clip-path and other effects */
+        .hero-clip {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-clip {
+                clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+            }
+        }
+        
+        .testimonial-clip {
+            clip-path: circle(85% at 50% 15%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        
+        /* Fallback for browsers that don't support clip-path */
+        @supports not (clip-path: circle(50% at 50% 50%)) {
+            .testimonial-clip {
+                border-radius: 50%;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-primary bg-light antialiased">
+    <!-- Header Sticky -->
+    <header class="fixed w-full bg-white shadow-md z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center">
+                <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center mr-2">
+                    <span class="text-white font-bold text-xl">GS</span>
+                </div>
+                <span class="text-xl font-bold hidden sm:block"></span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-secondary transition">Accueil</a>
+                <a href="#about" class="hover:text-secondary transition">À propos</a>
+                <a href="#services" class="hover:text-secondary transition">Services</a>
+                <a href="#blog" class="hover:text-secondary transition">Blog</a>
+                <a href="#contact" class="hover:text-secondary transition">Contact</a>
+                <div class="flex items-center space-x-2 ml-4">
+                    <span class="text-sm">FR</span>
+                    <span class="text-gray-400">|</span>
+                    <span class="text-sm">EN</span>
+                </div>
+                <a href="#booking" class="ml-4 bg-secondary text-white px-4 py-2 rounded hover:bg-opacity-90 transition">Réserver</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="hover:text-secondary transition">Accueil</a>
+                <a href="#about" class="hover:text-secondary transition">À propos</a>
+                <a href="#services" class="hover:text-secondary transition">Services</a>
+                <a href="#blog" class="hover:text-secondary transition">Blog</a>
+                <a href="#contact" class="hover:text-secondary transition">Contact</a>
+                <div class="flex items-center space-x-4 pt-2">
+                    <span class="text-sm">FR</span>
+                    <span class="text-gray-400">|</span>
+                    <span class="text-sm">EN</span>
+                </div>
+                <a href="#booking" class="bg-secondary text-white px-4 py-2 rounded text-center hover:bg-opacity-90 transition">Réserver</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-clip bg-gradient-to-r from-accent to-primary text-white pt-24 pb-32 md:pb-48 relative overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 animate-fade-in">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-6 leading-tight">L'excellence au service de votre mobilité</h1>
+                <p class="text-xl mb-8 opacity-90">Réparations haut de gamme et services premium pour vos appareils mobiles.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#booking" class="bg-secondary hover:bg-opacity-90 text-white px-6 py-3 rounded text-center font-medium transition transform hover:scale-105">Prendre rendez-vous</a>
+                    <a href="#quote" class="bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded text-center font-medium transition transform hover:scale-105">Obtenir un devis</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center animate-slide-up">
+                <div class="relative w-full max-w-md">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-secondary rounded-full opacity-20"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary rounded-full opacity-10"></div>
+                    <img src="https://via.placeholder.com/500x500" alt="" class="relative z-10 rounded-lg shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <h2 class="text-3xl font-serif font-bold mb-6 text-center md:text-left">Qui sommes-nous ?</h2>
+                    <p class="text-lg mb-6">GSM Scorpion est un atelier de réparation mobile premium, spécialisé dans les interventions rapides et de haute qualité sur tous vos appareils.</p>
+                    <p class="text-lg mb-8">Notre équipe d'experts certifiés s'engage à fournir un service personnalisé avec des composants de première qualité et une garantie sur toutes nos interventions.</p>
+                    <a href="#about-more" class="inline-block text-secondary font-medium hover:underline">En savoir plus →</a>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-full h-full bg-secondary absolute -bottom-4 -right-4 rounded-lg"></div>
+                        <img src="https://via.placeholder.com/500x600" alt="" class="relative rounded-lg w-full max-w-md shadow-lg">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Values -->
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-medal text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Qualité</h3>
+                    <p>Composants premium et interventions garanties pour une réparation durable de votre appareil.</p>
+                </div>
+                <div class="bg-light p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Réactivité</h3>
+                    <p>Réparations express avec un temps d'intervention parmi les plus rapides du marché.</p>
+                </div>
+                <div class="bg-light p-8 rounded-lg text-center hover:shadow-lg transition">
+                    <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lock text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Confidentialité</h3>
+                    <p>Protection absolue de vos données avec des procédures strictes de confidentialité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold mb-4 text-center">Nos prestations</h2>
+            <p class="text-xl text-center mb-12 max-w-2xl mx-auto">Découvrez notre gamme complète de services pour répondre à tous vos besoins mobiles.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gradient-to-r from-accent to-primary flex items-center justify-center">
+                        <i class="fas fa-mobile-alt text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Écran cassé</h3>
+                        <p class="mb-4">Remplacement rapide de votre écran avec des composants de qualité originale ou premium.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-secondary">À partir de 79€</span>
+                            <a href="#booking" class="text-primary hover:text-secondary font-medium">Réserver →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gradient-to-r from-accent to-primary flex items-center justify-center">
+                        <i class="fas fa-battery-full text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Batterie</h3>
+                        <p class="mb-4">Remplacement de batterie pour retrouver une autonomie optimale et une sécurité garantie.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-secondary">À partir de 59€</span>
+                            <a href="#booking" class="text-primary hover:text-secondary font-medium">Réserver →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gradient-to-r from-accent to-primary flex items-center justify-center">
+                        <i class="fas fa-tint text-white text-5xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Dégât des eaux</h3>
+                        <p class="mb-4">Nettoyage et réparation en urgence pour sauver votre appareil après un contact avec un liquide.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-secondary">À partir de 89€</span>
+                            <a href="#booking" class="text-primary hover:text-secondary font-medium">Réserver →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Booking -->
+            <div id="booking" class="mt-20 bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <h2 class="text-2xl font-serif font-bold mb-6 text-center">Réservez en ligne</h2>
+                <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="service" class="block text-sm font-medium mb-1">Service</label>
+                        <select id="service" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                            <option>Sélectionnez un service</option>
+                            <option>Remplacement d'écran</option>
+                            <option>Changement de batterie</option>
+                            <option>Réparation après liquide</option>
+                            <option>Autre problème</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="date" class="block text-sm font-medium mb-1">Date</label>
+                        <input type="date" id="date" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                    </div>
+                    <div>
+                        <label for="time" class="block text-sm font-medium mb-1">Heure</label>
+                        <select id="time" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                            <option>09:00</option>
+                            <option>10:00</option>
+                            <option>11:00</option>
+                            <option>14:00</option>
+                            <option>15:00</option>
+                            <option>16:00</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-4 flex justify-center mt-4">
+                        <button type="submit" class="bg-secondary hover:bg-opacity-90 text-white px-8 py-3 rounded font-medium transition transform hover:scale-105">Réserver maintenant</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold mb-12 text-center">Ils nous ont fait confiance</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-clip bg-accent p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                       
+                        <div>
+                            <h4 class="font-bold">Marie D.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Réparation express de mon écran en moins d'une heure. Service impeccable et professionnel. Je recommande vivement !"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-clip bg-accent p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                      
+                        <div>
+                            <h4 class="font-bold">Thomas L.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Mon téléphone est tombé dans l'eau, GSM Scorpion a réussi à le sauver alors que d'autres m'avaient dit qu'il était bon pour la poubelle."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-clip bg-accent p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        
+                        <div>
+                            <h4 class="font-bold">Sophie K.</h4>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Batterie changée en 30 minutes avec une garantie de 2 ans. Prix très correct pour un service de cette qualité."</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#testimonials" class="inline-block border border-white text-white px-6 py-3 rounded hover:bg-white hover:text-primary transition">Voir plus de témoignages</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section id="quote" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="bg-gradient-to-r from-primary to-accent text-white rounded-xl p-8 md:p-12 shadow-2xl">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold mb-6">Obtenez un devis personnalisé</h2>
+                    <p class="text-lg mb-8 opacity-90">Décrivez-nous votre problème et recevez une estimation de prix sous 30 minutes.</p>
+                    <a href="#quote-form" class="inline-block bg-secondary hover:bg-opacity-90 text-white px-8 py-3 rounded font-medium transition transform hover:scale-105">Générer un devis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold mb-4 text-center">Derniers articles</h2>
+            <p class="text-xl text-center mb-12 max-w-2xl mx-auto">Conseils et actualités pour optimiser l'utilisation de vos appareils mobiles.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/400x300" alt="Article blog" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">12 juin 2023</span>
+                        <h3 class="text-xl font-bold mb-3 mt-2">Comment prolonger la durée de vie de votre batterie</h3>
+                        <p class="mb-4">Découvrez nos astuces pour optimiser l'autonomie de votre smartphone et éviter les erreurs courantes.</p>
+                        <a href="#article1" class="text-secondary hover:underline font-medium">Lire l'article →</a>
+                    </div>
+                </div>
+                
+                <!-- Article 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/400x300" alt="Article blog" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">5 juin 2023</span>
+                        <h3 class="text-xl font-bold mb-3 mt-2">Protéger son téléphone en été</h3>
+                        <p class="mb-4">Chaleur, sable, eau... Nos conseils pour protéger votre appareil pendant les mois d'été.</p>
+                        <a href="#article2" class="text-secondary hover:underline font-medium">Lire l'article →</a>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                    <div class="h-48 bg-gray-300 overflow-hidden">
+                        <img src="https://via.placeholder.com/400x300" alt="Article blog" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-sm text-gray-500">28 mai 2023</span>
+                        <h3 class="text-xl font-bold mb-3 mt-2">Écran cassé : que faire ?</h3>
+                        <p class="mb-4">Les étapes à suivre immédiatement après avoir cassé l'écran de votre smartphone pour minimiser les dégâts.</p>
+                        <a href="#article3" class="text-secondary hover:underline font-medium">Lire l'article →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#all-articles" class="inline-block border border-primary text-primary px-6 py-3 rounded hover:bg-primary hover:text-white transition">Voir tous les articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-2xl md:text-3xl font-serif font-bold mb-4">Restez informés</h2>
+                <p class="text-lg mb-8 max-w-2xl mx-auto">Abonnez-vous à notre newsletter pour recevoir nos conseils, promotions et actualités.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" placeholder="Votre email" class="flex-grow px-4 py-3 rounded focus:outline-none text-gray-800">
+                    <button type="submit" class="bg-primary hover:bg-opacity-90 text-white px-6 py-3 rounded font-medium whitespace-nowrap">S'abonner</button>
+                </form>
+                
+                <p class="text-sm mt-4 opacity-80">Nous ne partagerons jamais votre email. Désabonnement à tout moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold mb-12 text-center">Une question ?</h2>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <div class="bg-light p-8 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-6">Contactez-nous</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mr-4 text-secondary">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Téléphone</h4>
+                                    <a href="tel:+33123456789" class="hover:text-secondary transition">+509</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mr-4 text-secondary">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email</h4>
+                                    <a href="mailto:contact@gsmscorpion.com" class="hover:text-secondary transition">contact@gsmscorpion.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mr-4 text-secondary">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Adresse</h4>
+                                    <p>Port-au-Prince<br>Haiti</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mr-4 text-secondary">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Horaires</h4>
+                                    <p>Lundi - Vendredi : 9h - 19h<br>Samedi : 10h - 18h</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h4 class="font-bold mb-4">Autres moyens de contact</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-secondary hover:text-white rounded-full flex items-center justify-center transition">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-secondary hover:text-white rounded-full flex items-center justify-center transition">
+                                    <i class="fab fa-facebook-messenger"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-gray-100 hover:bg-secondary hover:text-white rounded-full flex items-center justify-center transition">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-light p-8 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-6">Envoyez-nous un message</h3>
+                        
+                        <form class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-1">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-medium mb-1">Sujet</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-secondary"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="bg-secondary hover:bg-opacity-90 text-white px-6 py-3 rounded font-medium w-full">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center mr-2">
+                            <span class="text-white font-bold text-xl">GS</span>
+                        </div>
+                        <span class="text-xl font-bold"></span>
+                    </div>
+                    <p class="text-sm opacity-80">L'excellence au service de votre mobilité depuis 2010. Réparations rapides avec des composants premium et une garantie sur tous nos services.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Accueil</a></li>
+                        <li><a href="#about" class="opacity-80 hover:opacity-100 hover:text-secondary transition">À propos</a></li>
+                        <li><a href="#services" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Services</a></li>
+                        <li><a href="#blog" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Blog</a></li>
+                        <li><a href="#contact" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Remplacement d'écran</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Changement de batterie</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Réparation après liquide</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Déblocage appareil</a></li>
+                        <li><a href="#" class="opacity-80 hover:opacity-100 hover:text-secondary transition">Autres réparations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <address class="not-italic space-y-2">
+                        <p class="opacity-80">Port-au-Prince<br>Haiti</p>
+                        <p class="opacity-80"><a href="tel:+509" class="hover:text-secondary transition">+509 </a></p>
+                        <p class="opacity-80"><a href="mailto:contact@gsmscorpion.com" class="hover:text-secondary transition">contact@gsmscorpion.com</a></p>
+                        
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="w-8 h-8 bg-accent hover:bg-secondary rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-accent hover:bg-secondary rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-accent hover:bg-secondary rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-8 h-8 bg-accent hover:bg-secondary rounded-full flex items-center justify-center transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm opacity-80 mb-4 md:mb-0">© 2023 GSM Scorpion. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-sm opacity-80 hover:opacity-100 hover:text-secondary transition">Mentions légales</a>
+                    <a href="#" class="text-sm opacity-80 hover:opacity-100 hover:text-secondary transition">Politique de confidentialité</a>
+                    <a href="#" class="text-sm opacity-80 hover:opacity-100 hover:text-secondary transition">Conditions générales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Icon -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="chat-button" class="w-14 h-14 bg-secondary rounded-full shadow-lg flex items-center justify-center text-white hover:bg-opacity-90 transition transform hover:scale-110">
+            <i class="fas fa-comment-dots text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg', 'py-2');
+                header.classList.remove('py-3');
+            } else {
+                header.classList.remove('shadow-lg', 'py-2');
+                header.classList.add('py-3');
+            }
+        });
+        
+        // Chat button interaction
+        const chatButton = document.getElementById('chat-button');
+        chatButton.addEventListener('click', () => {
+            alert('Bonjour ! Comment pouvons-nous vous aider aujourd\'hui ?');
+        });
+        
+        // Simple animations with Anime.js
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hero section elements
+            anime({
+                targets: '.animate-fade-in',
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeInOutQuad',
+                delay: 200
+            });
+            
+            anime({
+                targets: '.animate-slide-up',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutExpo',
+                delay: 400
+            });
+            
+            // Service cards animation on scroll
+            const serviceCards = document.querySelectorAll('.service-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        anime({
+                            targets: entry.target,
+                            opacity: [0, 1],
+                            translateY: [50, 0],
+                            duration: 800,
+                            easing: 'easeOutExpo',
+                            delay: index * 100
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            serviceCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
